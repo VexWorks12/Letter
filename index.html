@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f5f0eb;
+      font-family: 'Open Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-container {
+      text-align: center;
+    }
+
+    .envelope-container p {
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .envelope {
+      width: 300px;
+      height: 200px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: box-shadow 0.2s;
+    }
+
+    .envelope:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 100px solid #e8e0d8;
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .flap.open {
+      transform: rotateX(180deg);
+    }
+
+    .fold-left {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-bottom: 100px solid #ede6de;
+      border-right: 150px solid transparent;
+    }
+
+    .fold-right {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 0; height: 0;
+      border-bottom: 100px solid #e8e0d8;
+      border-left: 150px solid transparent;
+    }
+
+    .envelope-label {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #aaa;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .letter {
+      background: #fffdf9;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 48px 44px;
+      border: 1px solid #e0d8ce;
+      border-radius: 2px;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+
+    }
+
+    .letter-date {
+      font-size: 0.8rem;
+      color: #bbb;
+      margin-bottom: 24px;
+      letter-spacing: 0.08em;
+    }
+
+    .letter-greeting {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #3a2e28;
+      margin-bottom: 20px;
+      line-height: 28px;
+    }
+
+    .letter-body {
+      font-size: 0.95rem;
+      line-height: 28px;
+      color: #4a3e38;
+      font-weight: 300;
+    }
+
+    .letter-body p {
+      margin-bottom: 0;
+    }
+
+    .letter-sign {
+      margin-top: 28px;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #3a2e28;
+      line-height: 28px;
+    }
+
+    .letter-sign small {
+      display: block;
+      font-family: 'Open Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.75rem;
+      color: #bbb;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #bbb;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope-container">
+    <p>click the envelope to open</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="fold-left"></div>
+      <div class="fold-right"></div>
+      <div class="flap" id="flap"></div>
+      <div class="envelope-label">for you</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeOnBg(event)">
+    <div class="letter" id="letter">
+      <button class="close-btn" onclick="closeLetter()">x</button>
+
+      <div class="letter-date" id="letterDate"></div>
+
+      <div class="letter-greeting">My dearest,</div>
+
+      <div class="letter-body">
+        <p>Even with all the miles between us, I feel you in everything.</p>
+        <p>In the quiet of a late night, in a song that plays at just the</p>
+        <p>right moment, in every moment I close my eyes and you are</p>
+        <p>already there.</p>
+        <p>&nbsp;</p>
+        <p>Distance is just a number. What we have is something no map</p>
+        <p>could ever measure. Every message, every call, every laugh we</p>
+        <p>share across a screen — it only makes me more certain that</p>
+        <p>you are worth every single second of waiting.</p>
+        <p>&nbsp;</p>
+        <p>I think about the day I will finally get to hold your hand,</p>
+        <p>walk beside you, and tell you in person everything I have</p>
+        <p>whispered through a screen. That day is coming.</p>
+        <p>&nbsp;</p>
+        <p>Until then, know that you are my home — no matter where</p>
+        <p>either of us are in this world. I carry you with me, always.</p>
+      </div>
+
+      <div class="letter-sign">
+        <small>with love,</small>
+        Yours
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var months = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+    var now = new Date();
+    document.getElementById('letterDate').textContent =
+      months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+    var opened = false;
+
+    function openLetter() {
+      if (opened) return;
+      opened = true;
+      document.getElementById('flap').classList.add('open');
+      setTimeout(function() {
+        document.getElementById('overlay').classList.add('show');
+      }, 500);
+    }
+
+    function closeLetter() {
+      document.getElementById('overlay').classList.remove('show');
+      setTimeout(function() {
+        document.getElementById('flap').classList.remove('open');
+        opened = false;
+      }, 300);
+    }
+
+    function closeOnBg(e) {
+      if (e.target === document.getElementById('overlay')) {
+        closeLetter();
+      }
+    }
+  </script>
+
+</body>
+</html>
